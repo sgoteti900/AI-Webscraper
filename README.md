@@ -1,6 +1,6 @@
 # Morning Signal
 
-Your own news website. About once an hour it reads around 20 news sources (TechCrunch, The Verge, the New York Times, CNBC, BBC, Wired, Hacker News, and Google News searches that cover Reuters, Bloomberg, CNN, WSJ and more), asks Claude to pick and rank the 18–25 most important AI, tech, startup and VC stories, and shows them as a clean list. Click any headline to open the original article.
+I coded a website that acts like my own personal news website. About once an hour it reads around 20 news sources (TechCrunch, The Verge, the New York Times, CNBC, BBC, Wired, Hacker News, and Google News searches that cover Reuters, Bloomberg, CNN, WSJ and more), asks Claude to pick and rank the 18–25 most important AI, tech, startup and VC stories, and shows them as a clean list. Try to deploy it on your own and click any headline to open the original article.
 
 ## Put it online (about 15 minutes, no coding)
 
@@ -25,20 +25,10 @@ Your own news website. About once an hour it reads around 20 news sources (TechC
    - *(Optional)* Name `SITE_PASSWORD`, value: any password, if you want the site private. Your browser will ask for it; type anything as the username.
 4. Click **Deploy**. After a minute or two you'll get your address, something like `morning-signal-yourname.vercel.app`.
 
-Bookmark it. On your phone, use **Share → Add to Home Screen** to make it feel like an app.
-
-## Changing things later
-
-You can edit files right on github.com (open a file, click the pencil icon, then **Commit changes**). Vercel republishes the site automatically within a minute or two.
-
-- **Add or remove news sources:** edit `lib/sources.ts`. Any RSS feed URL works. For a new Google News search, copy one of the Google News lines and change the words after `q=`.
-- **Smarter ranking:** in Vercel, go to your project's **Settings → Environment Variables** and add `CLAUDE_MODEL` = `claude-sonnet-5-5`, then redeploy. This costs a few dollars a month instead of pennies.
-- **How often it refreshes:** change `revalidate = 3600` (seconds) in `app/page.tsx`.
 
 ## Good to know
 
-- The site refreshes when someone visits and the saved copy is more than an hour old. Visitors always see the saved copy instantly while a fresh one is prepared.
+- I coded it so that the site refreshes when someone visits and the saved copy is more than an hour old. Visitors can always see the saved copy instantly while a fresh one is prepared.
 - Twitter/X and LinkedIn aren't read directly, because both block automated access. Major posts from founders and investors still show up once news outlets report on them.
 - Google News headlines open through a short Google redirect before landing on the article.
 - If the API key is missing or Claude is unavailable, the site still works: it shows headlines sorted by how many outlets covered them, with a short notice at the top.
-- Costs: GitHub and Vercel are free at this size. Claude costs pennies a month with the default model.
